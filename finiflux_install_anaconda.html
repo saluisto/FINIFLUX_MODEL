@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  .site-back { display: block; max-width: 1040px; margin: 0 auto; padding: 14px 20px 0; font: 500 13.5px "IBM Plex Sans", system-ui, sans-serif; }
+  .site-back a { color: var(--accent, #0b6e7f); text-decoration: none; }
+  .site-back a:hover { text-decoration: underline; }
+</style>
+<title>Install FINIFLUX using Anaconda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: reading column (~70ch) with a contents list; sticky side contents on wide screens, inline on phones. */
+  :root {
+    --bg: #f3f6f6;
+    --surface: #ffffff;
+    --fg: #14232a;
+    --muted: #5a6b72;
+    --line: #d5dfe1;
+    --accent: #0b6e7f;
+    --accent-soft: #dceef0;
+    --code-bg: #eaf0f1;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f171a; --surface: #172327; --fg: #e3ecee; --muted: #93a6ac;
+      --line: #2a3a40; --accent: #5cc3d3; --accent-soft: #1d3a40; --code-bg: #1c2b30;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f171a; --surface: #172327; --fg: #e3ecee; --muted: #93a6ac;
+    --line: #2a3a40; --accent: #5cc3d3; --accent-soft: #1d3a40; --code-bg: #1c2b30;
+    color-scheme: dark;
+  }
+
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15.5px; line-height: 1.65; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 48px; display: grid; gap: 28px; }
+  header { display: grid; gap: 10px; max-width: 72ch; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 5vw, 40px); line-height: 1.12; margin: 0; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); font-size: 16.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 12.5px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 11px; }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); display: grid; gap: 2px; font-size: 13.5px; }
+  @media (max-width: 860px) { nav.toc { position: static; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); } }
+  nav.toc .t { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; grid-column: 1 / -1; }
+  nav.toc a { color: var(--muted); text-decoration: none; padding: 3px 0 3px 10px; border-left: 2px solid var(--line); }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); border-left-color: var(--accent); outline: none; }
+
+  article { min-width: 0; max-width: 76ch; display: grid; gap: 8px; }
+  article section { display: grid; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+  article section:last-child { border-bottom: 0; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.25; margin: 14px 0 0; text-wrap: balance; }
+  h3 { font-size: 16px; font-weight: 600; margin: 8px 0 0; }
+  p, ul, ol { margin: 0; }
+  ul, ol { padding-left: 22px; display: grid; gap: 6px; }
+  a { color: var(--accent); }
+  code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
+  pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font: 13px/1.55 var(--mono); }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .callout { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; }
+  .callout b { color: var(--fg); }
+  .eq { font-family: var(--mono); }
+  .refs { list-style: none; padding: 0; gap: 12px; }
+  .refs li { padding-left: 14px; border-left: 2px solid var(--line); }
+  .refs .j { font-style: italic; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+
+  .pdf { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--body); color: var(--surface); background: var(--accent); border-radius: 8px; padding: 8px 16px; text-decoration: none; }
+  .pdf:hover, .pdf:focus-visible { filter: brightness(1.08); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .author { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .author .person { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  .author b { color: var(--fg); font-weight: 600; }
+  .author a { color: var(--accent); text-decoration: none; }
+  .author a:hover, .author a:focus-visible { text-decoration: underline; }
+  /* Beginner page extras: step numbers, OS tags, copy buttons. */
+  h2 .no { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-right: 10px; border-radius: 50%; background: var(--accent); color: var(--surface); font: 600 15px var(--body); vertical-align: 3px; }
+  .once { font: 500 12px var(--body); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: 4px; white-space: nowrap; }
+  .cmd { position: relative; }
+  .cmd pre { padding-right: 72px; }
+  .copy { position: absolute; top: 7px; right: 7px; font: 500 12px var(--body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+  .copy:hover, .copy:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+  .copy.done { color: var(--accent); }
+  .alt { color: var(--muted); font-size: 14px; }
+  td code, th code { white-space: nowrap; }
+</style>
+</head>
+<body>
+<nav class="site-back"><a href="./">← All radon tools</a></nav>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">²²²Rn · FINIFLUX model · For beginners</div>
+    <h1>Install FINIFLUX using Anaconda</h1>
+    <p class="lede">A step-by-step guide for people who have never used Python before. It shows how to install Anaconda, get the FINIFLUX files, set up one of the two model versions, and run the model on the example data and on your own data.</p>
+    <div class="chips"><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">No Python experience needed</span></div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <span class="t">Contents</span>
+      <a href="#before">Before you start</a>
+      <a href="#anaconda">1 · Install Anaconda</a>
+      <a href="#files">2 · Get the FINIFLUX files</a>
+      <a href="#env">3 · Set up a model version</a>
+      <a href="#example">4 · Run the example</a>
+      <a href="#own">5 · Run your own data</a>
+      <a href="#spyder">6 · Spyder (optional)</a>
+      <a href="#trouble">Troubleshooting</a>
+      <a href="#summary">Summary</a>
+    </nav>
+
+    <article>
+      <section id="before">
+        <h2>Before you start</h2>
+        <p>FINIFLUX comes in two versions, <b>TensorFlow</b> and <b>PyTorch</b>. Both give the same results, so <b>you only need one</b>. If you are unsure, use the <b>TensorFlow</b> version, because it is the default.</p>
+        <p>Every command in this guide goes into a window where you type text commands:</p>
+        <div class="scroll"><table>
+          <tr><th>Your computer</th><th>Window to use</th><th>How to open it</th></tr>
+          <tr><td><b>Windows</b></td><td><b>Anaconda Prompt</b></td><td>Start menu → type <code>Anaconda Prompt</code> → click it</td></tr>
+          <tr><td><b>macOS</b></td><td><b>Terminal</b></td><td>Press <code>Cmd + Space</code> → type <code>Terminal</code> → press Enter</td></tr>
+        </table></div>
+        <div class="callout"><b>How to run a command:</b> click <i>Copy</i> next to the grey text, paste it into the window and press <b>Enter</b>. Wait until the command has finished before you type the next one. A command has finished when the window shows a new line that ends with <code>&gt;</code> (Windows) or <code>%</code> / <code>$</code> (macOS).</div>
+        <p class="alt">Already familiar with Python? The short <a href="finiflux_documentation.html#install">installation guide in the documentation</a> is enough.</p>
+      </section>
+
+      <section id="anaconda">
+        <h2><span class="no">1</span>Install Anaconda <span class="once">only once</span></h2>
+        <ol>
+          <li>Go to <a href="https://www.anaconda.com/download" target="_blank" rel="noopener">anaconda.com/download</a> and download the installer for your computer. On a Mac, choose <b>Apple Silicon</b> if your Mac has an M1, M2, M3 or M4 chip, and <b>Intel</b> otherwise (Apple menu → <i>About This Mac</i> tells you which chip you have).</li>
+          <li>Run the installer and accept the default settings.</li>
+          <li><b>Close and reopen</b> the Anaconda Prompt (Windows) or Terminal (macOS).</li>
+          <li>Check that it worked. Type:</li>
+        </ol>
+        <div class="cmd"><pre><code>conda --version</code></pre></div>
+        <p>You should see something like <code>conda 24.x.x</code>. If you see "command not found" or "not recognized", restart your computer and try again.</p>
+      </section>
+
+      <section id="files">
+        <h2><span class="no">2</span>Get the FINIFLUX files <span class="once">only once</span></h2>
+        <ol>
+          <li>Download the model as a ZIP file:
+            <p style="margin-top:8px"><a class="pdf" href="assets/FINIFLUX_python.zip" download><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download FINIFLUX for Python (.zip)</a></p>
+            <p class="alt" style="margin-top:6px">Or get it from GitHub: <a href="https://github.com/saluisto/FINIFLUX_MODEL" target="_blank" rel="noopener">github.com/saluisto/FINIFLUX_MODEL</a> → green <b>Code</b> button → <b>Download ZIP</b>.</p>
+          </li>
+          <li>Unzip it. Move the unzipped folder to your Desktop and rename it to <b>FINIFLUX</b>.</li>
+          <li>Check that the folder contains the file <b><code>run_FINIFLUX.py</code></b> and the folders <b><code>finiflux_tensorflow</code></b> and <b><code>finiflux_pytorch</code></b>.</li>
+        </ol>
+        <p>In this guide, the folder is assumed to be on your Desktop:</p>
+        <div class="scroll"><table>
+          <tr><th>Your computer</th><th>Folder path</th></tr>
+          <tr><td>Windows</td><td><code>C:\Users\YOUR-NAME\Desktop\FINIFLUX</code></td></tr>
+          <tr><td>macOS</td><td><code>/Users/YOUR-NAME/Desktop/FINIFLUX</code></td></tr>
+        </table></div>
+        <p>Replace <code>YOUR-NAME</code> with your user name. If you put the folder somewhere else, use that path instead.</p>
+        <div class="callout"><b>Tip for finding the path:</b> on macOS you can drag the folder from Finder into the Terminal window, and the path appears. On Windows, click the address bar of the File Explorer window that shows the folder and copy the text.</div>
+      </section>
+
+      <section id="env">
+        <h2><span class="no">3</span>Set up a model version <span class="once">only once</span></h2>
+        <p>An <b>environment</b> is a separate box that holds the Python packages for one project, so they do not clash with other software. You create one environment for the model version you want. Follow <b>either 3A or 3B</b> (or both, if you want both versions).</p>
+
+        <h3>3A: TensorFlow version</h3>
+        <p>Type these commands one after the other:</p>
+        <div class="cmd"><pre><code>conda create -n finiflux_tf python=3.11 -y</code></pre></div>
+        <div class="cmd"><pre><code>conda activate finiflux_tf</code></pre></div>
+        <div class="cmd"><pre><code>pip install "tensorflow==2.15.*" "numpy&lt;2" scipy openpyxl matplotlib</code></pre></div>
+        <p>The last command downloads about 500 MB and can take several minutes. Check the installation:</p>
+        <div class="cmd"><pre><code>python -c "import tensorflow as tf; print('TensorFlow', tf.__version__, 'is working')"</code></pre></div>
+        <p>You should see <code>TensorFlow 2.15.x is working</code>. Warning messages above that line are normal.</p>
+
+        <h3>3B: PyTorch version</h3>
+        <p>Type these commands one after the other:</p>
+        <div class="cmd"><pre><code>conda create -n finiflux_torch python=3.11 -y</code></pre></div>
+        <div class="cmd"><pre><code>conda activate finiflux_torch</code></pre></div>
+        <div class="cmd"><pre><code>pip install torch "numpy&lt;2" scipy openpyxl matplotlib</code></pre></div>
+        <p>Check the installation:</p>
+        <div class="cmd"><pre><code>python -c "import torch, numpy; print(torch.ones(2).numpy(), 'PyTorch is working')"</code></pre></div>
+        <p>You should see <code>[1. 1.] PyTorch is working</code>.</p>
+        <div class="callout"><b>Why <code>numpy&lt;2</code>?</b> Some versions of PyTorch and TensorFlow (for example PyTorch 2.2, the last version for Intel Macs) do not work with NumPy 2. Without it you get the error <code>RuntimeError: Numpy is not available</code>.</div>
+      </section>
+
+      <section id="example">
+        <h2><span class="no">4</span>Run the model on the example data</h2>
+        <p>You need to do this <b>every time</b> you open a new Anaconda Prompt or Terminal window.</p>
+        <p><b>1. Activate the environment</b> of your version:</p>
+        <div class="scroll"><table>
+          <tr><th>Version</th><th>Command</th></tr>
+          <tr><td>TensorFlow</td><td><code>conda activate finiflux_tf</code></td></tr>
+          <tr><td>PyTorch</td><td><code>conda activate finiflux_torch</code></td></tr>
+        </table></div>
+        <p>The name of the environment now appears in brackets at the start of the line, for example <code>(finiflux_tf)</code>.</p>
+        <p><b>2. Go to the model folder</b> (<code>cd</code> means "change directory"):</p>
+        <div class="scroll"><table>
+          <tr><th>Your computer</th><th>Command</th></tr>
+          <tr><td>Windows</td><td><code>cd C:\Users\YOUR-NAME\Desktop\FINIFLUX</code></td></tr>
+          <tr><td>macOS</td><td><code>cd /Users/YOUR-NAME/Desktop/FINIFLUX</code></td></tr>
+        </table></div>
+        <p><b>3. Start the model:</b></p>
+        <div class="scroll"><table>
+          <tr><th>Version</th><th>Command</th></tr>
+          <tr><td>TensorFlow</td><td><code>python run_FINIFLUX.py --backend tensorflow</code></td></tr>
+          <tr><td>PyTorch</td><td><code>python run_FINIFLUX.py --backend pytorch</code></td></tr>
+        </table></div>
+        <p>The model reads the example file <code>FINIFLUX.xlsx</code>, fits the groundwater inflow and prints its progress. A run takes from a few seconds to a few minutes. It is finished when the last line says <b><code>done.</code></b></p>
+        <p><b>4. Look at the results.</b> They are in the new folder <b><code>results</code></b> inside the model folder:</p>
+        <div class="scroll"><table>
+          <tr><th>File</th><th>Contents</th></tr>
+          <tr><td><code>finiflux_plots.png</code></td><td>Figure: measured vs modelled radon, fitted parameters, cumulative groundwater inflow</td></tr>
+          <tr><td><code>finiflux_plots_endmember.png</code></td><td>Second figure: effect of the groundwater-endmember uncertainty (only if column U of the input file is filled)</td></tr>
+          <tr><td><code>gw_inflow.dat</code></td><td>Groundwater inflow per reach [m³ m⁻¹ s⁻¹]</td></tr>
+          <tr><td><code>Rn_modeled.csv</code></td><td>Modelled radon at each sampling point</td></tr>
+          <tr><td><code>uncertainty.csv</code></td><td>Uncertainty (credible intervals) of the fitted parameters</td></tr>
+          <tr><td><code>depth_hz.dat</code>, <code>rtimes_hz.dat</code></td><td>Hyporheic depth and residence time (only meaningful if the hyporheic zone is switched on)</td></tr>
+        </table></div>
+        <div class="callout">The <code>results</code> folder is <b>overwritten</b> by the next run. Copy it, or use <code>--out</code> (see step 5), if you want to keep it.</div>
+      </section>
+
+      <section id="own">
+        <h2><span class="no">5</span>Run the model on your own data</h2>
+        <ol>
+          <li>Make a copy of <code>FINIFLUX.xlsx</code>, give it a new name (for example <code>my_river.xlsx</code>) and put it in the model folder. You can also make the file with the <a href="finiflux_input_builder.html">input builder</a>.</li>
+          <li>Fill in your data. Keep the layout of the sheet: do not move or rename columns. The labels in the sheet say what goes where and in which unit. The <a href="finiflux_manual.html">user manual</a> explains every field.</li>
+          <li>Run the model with your file. Use the <code>--out</code> option to choose a separate results folder:</li>
+        </ol>
+        <div class="cmd"><pre><code>python run_FINIFLUX.py --backend tensorflow --input my_river.xlsx --out results_my_river</code></pre></div>
+        <p>(Write <code>--backend pytorch</code> instead if you use the PyTorch version.)</p>
+        <div class="callout"><b>Check the file name carefully.</b> It must match exactly, including upper and lower case and the <code>.xlsx</code> ending. A typo gives the message <code>Input file not found</code>.</div>
+        <h3>Useful options</h3>
+        <p>Add any of these to the end of the command:</p>
+        <div class="scroll"><table>
+          <tr><th>Option</th><th>What it does</th></tr>
+          <tr><td><code>--input FILE.xlsx</code></td><td>Input file to use (default: <code>FINIFLUX.xlsx</code>)</td></tr>
+          <tr><td><code>--out FOLDER</code></td><td>Folder for the results (default: <code>results</code>)</td></tr>
+          <tr><td><code>--backend tensorflow</code> or <code>--backend pytorch</code></td><td>Model version (default: TensorFlow)</td></tr>
+          <tr><td><code>--show</code></td><td>Also open the figure in a window. The run <b>pauses</b> until you close the window.</td></tr>
+          <tr><td><code>--mode forward</code></td><td>Run the model once with the values in the sheet, without fitting</td></tr>
+          <tr><td><code>--no-uncertainty</code></td><td>Skip the uncertainty calculation (faster)</td></tr>
+          <tr><td><code>--rn-sigma-rel 0.1</code></td><td>Radon measurement uncertainty as a fraction of each value (here 10%)</td></tr>
+          <tr><td><code>--help</code></td><td>Show all options</td></tr>
+        </table></div>
+      </section>
+
+      <section id="spyder">
+        <h2><span class="no">6</span>Run the model from Spyder <span class="once">optional</span></h2>
+        <p>Spyder is a program with an editor and a console, included in Anaconda. Spyder has to be installed <b>inside</b> the model environment, otherwise it cannot find TensorFlow or PyTorch.</p>
+        <h3>Install Spyder in the environment (only once)</h3>
+        <div class="cmd"><pre><code>conda activate finiflux_tf</code></pre></div>
+        <div class="cmd"><pre><code>conda install spyder -y</code></pre></div>
+        <p>(Use <code>finiflux_torch</code> instead of <code>finiflux_tf</code> for the PyTorch version.)</p>
+        <h3>Start Spyder (every time)</h3>
+        <p>Open the Anaconda Prompt / Terminal and type</p>
+        <div class="cmd"><pre><code>conda activate finiflux_tf</code></pre></div>
+        <div class="cmd"><pre><code>spyder</code></pre></div>
+        <div class="callout">Do not start Spyder from the Start menu, the Dock or Anaconda Navigator's <i>Home</i> page without choosing the environment first: that opens Spyder in the wrong environment.</div>
+        <h3>Run the model in the Spyder console</h3>
+        <p>The console (bottom right) does <b>not</b> accept the <code>python run_FINIFLUX.py …</code> command. Use <code>%run</code> instead:</p>
+        <div class="cmd"><pre><code>%cd /Users/YOUR-NAME/Desktop/FINIFLUX</code></pre></div>
+        <div class="cmd"><pre><code>%run run_FINIFLUX.py --backend tensorflow --input my_river.xlsx</code></pre></div>
+        <p>(On Windows, write the path as <code>%cd C:\Users\YOUR-NAME\Desktop\FINIFLUX</code>.)</p>
+        <p>To check that Spyder uses the right environment, type <code>import sys; sys.executable</code> in the console. The answer must contain <code>finiflux_tf</code> (or <code>finiflux_torch</code>).</p>
+      </section>
+
+      <section id="trouble">
+        <h2>Troubleshooting</h2>
+        <div class="scroll"><table>
+          <tr><th>Message or problem</th><th>Cause</th><th>Solution</th></tr>
+          <tr><td><code>conda: command not found</code> / <code>'conda' is not recognized</code></td><td>Anaconda not installed, or the window was opened before installing it</td><td>Close and reopen the window; on Windows use the <i>Anaconda Prompt</i>; restart the computer</td></tr>
+          <tr><td><code>ModuleNotFoundError: No module named 'tensorflow'</code> (or <code>'torch'</code>, <code>'openpyxl'</code>)</td><td>The environment is not active, or the package was not installed</td><td>Run <code>conda activate finiflux_tf</code> (or <code>finiflux_torch</code>); repeat the <code>pip install</code> line of step 3</td></tr>
+          <tr><td><code>python: can't open file 'run_FINIFLUX.py'</code></td><td>You are not in the model folder</td><td>Repeat the <code>cd</code> command of step 4</td></tr>
+          <tr><td><code>Input file not found</code></td><td>Typo in the file name, or the file is in another folder</td><td>Check the spelling; put the file in the model folder</td></tr>
+          <tr><td><code>RuntimeError: Numpy is not available</code> or <code>_ARRAY_API not found</code></td><td>NumPy 2 with an older PyTorch/TensorFlow</td><td>Activate the environment and run <code>pip install "numpy&lt;2"</code></td></tr>
+          <tr><td><code>OMP: Error #15 … libiomp5.dylib</code></td><td>TensorFlow and PyTorch installed in the same environment</td><td>Use two separate environments, as in step 3</td></tr>
+          <tr><td>The run stops and nothing happens</td><td>A figure window is open (<code>--show</code>)</td><td>Close the figure window</td></tr>
+          <tr><td>No <code>finiflux_plots_endmember.png</code></td><td>Column U (endmember standard deviation) of the input file is empty</td><td>Fill column U for every reach, or ignore it</td></tr>
+          <tr><td>Strange results with your own data</td><td>Wrong units or columns shifted in the sheet</td><td>Compare your sheet with the example <code>FINIFLUX.xlsx</code></td></tr>
+        </table></div>
+        <p>If none of this helps, contact the authors (below) and include the full text shown in the window.</p>
+      </section>
+
+      <section id="summary">
+        <h2>Summary: the commands you need every time</h2>
+        <h3>TensorFlow version</h3>
+        <div class="cmd"><pre><code>conda activate finiflux_tf
+cd PATH-TO-YOUR-FINIFLUX-FOLDER
+python run_FINIFLUX.py --backend tensorflow --input my_river.xlsx --out results_my_river</code></pre></div>
+        <h3>PyTorch version</h3>
+        <div class="cmd"><pre><code>conda activate finiflux_torch
+cd PATH-TO-YOUR-FINIFLUX-FOLDER
+python run_FINIFLUX.py --backend pytorch --input my_river.xlsx --out results_my_river</code></pre></div>
+      </section>
+    </article>
+  </div>
+
+  <div class="author">
+    <div class="person">
+      <span><b>Sven Frei</b> · Aquatic Ecology and Water Quality Management group, Wageningen University &amp; Research</span>
+      <a href="mailto:sven.frei@wur.nl">sven.frei@wur.nl</a>
+      <a href="https://www.linkedin.com/in/sven-frei-1a9808151/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="person">
+      <span><b>Benjamin Silas Gilfedder</b> · Hydrology, Trier University</span>
+      <a href="mailto:gilfedder@uni-trier.de">gilfedder@uni-trier.de</a>
+      <a href="https://www.uni-trier.de/universitaet/fachbereiche-faecher/fachbereich-vi/faecher/hydrologie/team/benjamin-s-gilfedder" target="_blank" rel="noopener">University profile</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Copy button on every command block.
+  document.querySelectorAll(".cmd").forEach(box => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = "Copy";
+    b.addEventListener("click", async () => {
+      const text = box.querySelector("code").textContent;
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(box.querySelector("code"));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges();
+      }
+      b.textContent = "Copied"; b.classList.add("done");
+      setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1500);
+    });
+    box.appendChild(b);
+  });
+</script>
+</body>
+</html>
