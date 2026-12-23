@@ -91,7 +91,7 @@
   .author b { color: var(--fg); font-weight: 600; }
   .author a { color: var(--accent); text-decoration: none; }
   .author a:hover, .author a:focus-visible { text-decoration: underline; }
-  /* Beginner page extras: step numbers, OS tags, copy buttons. */
+  /* Beginner page extras: step numbers, tags, copy buttons, GUI schematic. */
   h2 .no { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-right: 10px; border-radius: 50%; background: var(--accent); color: var(--surface); font: 600 15px var(--body); vertical-align: 3px; }
   .once { font: 500 12px var(--body); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: 4px; white-space: nowrap; }
   .cmd { position: relative; }
@@ -101,6 +101,26 @@
   .copy.done { color: var(--accent); }
   .alt { color: var(--muted); font-size: 14px; }
   td code, th code { white-space: nowrap; }
+  .envs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .env { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 4px; }
+  .env .k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .env .v { font: 600 22px var(--mono); color: var(--accent); }
+  .env .d { font-size: 13.5px; color: var(--muted); }
+  figure.schem { margin: 4px 0 0; display: grid; gap: 6px; }
+  figure.schem svg { width: 100%; height: auto; display: block; }
+  figure.schem figcaption { font-size: 13px; color: var(--muted); }
+  .schem .frame { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .schem .bar { fill: var(--code-bg); }
+  .schem .card { fill: var(--bg); stroke: var(--line); }
+  .schem .acc { fill: var(--accent); }
+  .schem .soft { fill: var(--accent-soft); }
+  .schem .t { font: 600 12px var(--body); fill: var(--fg); }
+  .schem .s { font: 400 10.5px var(--body); fill: var(--muted); }
+  .schem .w { font: 600 11px var(--body); fill: var(--surface); }
+  .schem .tab { font: 600 11px var(--body); fill: var(--accent); }
+  .schem .line { stroke: var(--line); stroke-width: 1; }
+  .schem .plot { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .schem .pts { fill: var(--fg); }
 </style>
 </head>
 <body>
@@ -109,8 +129,8 @@
   <header>
     <div class="eyebrow">²²²Rn · FINIFLUX model · For beginners</div>
     <h1>Install FINIFLUX using Anaconda</h1>
-    <p class="lede">A step-by-step guide for people who have never used Python before. It shows how to install Anaconda, get the FINIFLUX files, set up one of the two model versions, and run the model on the example data and on your own data.</p>
-    <div class="chips"><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">No Python experience needed</span></div>
+    <p class="lede">A step-by-step guide for people who have never used Python before. It shows how to install Anaconda, get the FINIFLUX files, set up one of the two model versions, and run the model in the <b>FINIFLUX window</b>, a graphical user interface where you don't need to type anything. If you prefer, you can also run it with typed commands or from Spyder.</p>
+    <div class="chips"><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Graphical user interface</span><span class="chip">No Python experience needed</span></div>
   </header>
 
   <div class="layout">
@@ -120,9 +140,16 @@
       <a href="#anaconda">1 · Install Anaconda</a>
       <a href="#files">2 · Get the FINIFLUX files</a>
       <a href="#env">3 · Set up a model version</a>
-      <a href="#example">4 · Run the example</a>
-      <a href="#own">5 · Run your own data</a>
-      <a href="#spyder">6 · Spyder (optional)</a>
+      <a href="#gui">4 · The FINIFLUX window</a>
+      <a href="#gui-start">&nbsp;&nbsp;4.1 Start the window</a>
+      <a href="#gui-envs">&nbsp;&nbsp;4.2 First start</a>
+      <a href="#gui-parts">&nbsp;&nbsp;4.3 What you see</a>
+      <a href="#gui-run">&nbsp;&nbsp;4.4 Run step by step</a>
+      <a href="#gui-settings">&nbsp;&nbsp;4.5 Settings and options</a>
+      <a href="#gui-tips">&nbsp;&nbsp;4.6 Good to know</a>
+      <a href="#typed">5 · Typed commands</a>
+      <a href="#own">6 · Your own data</a>
+      <a href="#spyder">7 · Spyder (optional)</a>
       <a href="#trouble">Troubleshooting</a>
       <a href="#summary">Summary</a>
     </nav>
@@ -131,6 +158,7 @@
       <section id="before">
         <h2>Before you start</h2>
         <p>FINIFLUX comes in two versions, <b>TensorFlow</b> and <b>PyTorch</b>. Both give the same results, so <b>you only need one</b>. If you are unsure, use the <b>TensorFlow</b> version, because it is the default.</p>
+        <p>You need a few typed commands to install everything (steps 1 to 3). After that, you can do all your work in the FINIFLUX window (step 4).</p>
         <p>Every command in this guide goes into a window where you type text commands:</p>
         <div class="scroll"><table>
           <tr><th>Your computer</th><th>Window to use</th><th>How to open it</th></tr>
@@ -161,7 +189,7 @@
             <p class="alt" style="margin-top:6px">Or get it from GitHub: <a href="https://github.com/saluisto/FINIFLUX_MODEL" target="_blank" rel="noopener">github.com/saluisto/FINIFLUX_MODEL</a> → green <b>Code</b> button → <b>Download ZIP</b>.</p>
           </li>
           <li>Unzip it. Move the unzipped folder to your Desktop and rename it to <b>FINIFLUX</b>.</li>
-          <li>Check that the folder contains the file <b><code>run_FINIFLUX.py</code></b> and the folders <b><code>finiflux_tensorflow</code></b> and <b><code>finiflux_pytorch</code></b>.</li>
+          <li>Check that the folder contains the files <b><code>run_FINIFLUX.py</code></b>, <b><code>FINIFLUX_GUI.py</code></b>, <b><code>FINIFLUX_GUI.command</code></b> and <b><code>FINIFLUX_GUI.bat</code></b>, and the folders <b><code>finiflux_tensorflow</code></b> and <b><code>finiflux_pytorch</code></b>.</li>
         </ol>
         <p>In this guide, the folder is assumed to be on your Desktop:</p>
         <div class="scroll"><table>
@@ -175,38 +203,199 @@
 
       <section id="env">
         <h2><span class="no">3</span>Set up a model version <span class="once">only once</span></h2>
-        <p>An <b>environment</b> is a separate box that holds the Python packages for one project, so they do not clash with other software. You create one environment for the model version you want. Follow <b>either 3A or 3B</b> (or both, if you want both versions).</p>
+        <p>An <b>environment</b> is a separate box that holds the Python packages for one project, so they do not clash with other software. You create one environment for each model version you want. Follow <b>either 3A or 3B</b> (or both, if you want both versions).</p>
+        <div class="envs">
+          <div class="env"><span class="k">TensorFlow version</span><span class="v">tf</span><span class="d">Recommended environment name</span></div>
+          <div class="env"><span class="k">PyTorch version</span><span class="v">pytorch</span><span class="d">Recommended environment name</span></div>
+        </div>
+        <div class="callout"><b>Use the suggested environment names <code>tf</code> and <code>pytorch</code>.</b> These are the names the developers use. The FINIFLUX window and its start files look for them first, so with these names everything is found automatically. You can choose other names, but then you have to tell the FINIFLUX window once which environment to use (<a href="#gui-envs">step 4.2</a>).</div>
+        <div class="callout"><b>Keep TensorFlow and PyTorch in separate environments.</b> If you install them together, they can crash with the error <code>OMP: Error #15</code>.</div>
 
-        <h3>3A: TensorFlow version</h3>
+        <h3>3A: TensorFlow version (environment <code>tf</code>)</h3>
         <p>Type these commands one after the other:</p>
-        <div class="cmd"><pre><code>conda create -n finiflux_tf python=3.11 -y</code></pre></div>
-        <div class="cmd"><pre><code>conda activate finiflux_tf</code></pre></div>
-        <div class="cmd"><pre><code>pip install "tensorflow==2.15.*" "numpy&lt;2" scipy openpyxl matplotlib</code></pre></div>
+        <div class="cmd"><pre><code>conda create -n tf python=3.11 -y</code></pre></div>
+        <div class="cmd"><pre><code>conda activate tf</code></pre></div>
+        <div class="cmd"><pre><code>pip install "tensorflow==2.15.*" "numpy&lt;2" scipy openpyxl matplotlib pillow</code></pre></div>
         <p>The last command downloads about 500 MB and can take several minutes. Check the installation:</p>
         <div class="cmd"><pre><code>python -c "import tensorflow as tf; print('TensorFlow', tf.__version__, 'is working')"</code></pre></div>
         <p>You should see <code>TensorFlow 2.15.x is working</code>. Warning messages above that line are normal.</p>
 
-        <h3>3B: PyTorch version</h3>
+        <h3>3B: PyTorch version (environment <code>pytorch</code>)</h3>
         <p>Type these commands one after the other:</p>
-        <div class="cmd"><pre><code>conda create -n finiflux_torch python=3.11 -y</code></pre></div>
-        <div class="cmd"><pre><code>conda activate finiflux_torch</code></pre></div>
-        <div class="cmd"><pre><code>pip install torch "numpy&lt;2" scipy openpyxl matplotlib</code></pre></div>
+        <div class="cmd"><pre><code>conda create -n pytorch python=3.11 -y</code></pre></div>
+        <div class="cmd"><pre><code>conda activate pytorch</code></pre></div>
+        <div class="cmd"><pre><code>pip install torch "numpy&lt;2" scipy openpyxl matplotlib pillow</code></pre></div>
         <p>Check the installation:</p>
         <div class="cmd"><pre><code>python -c "import torch, numpy; print(torch.ones(2).numpy(), 'PyTorch is working')"</code></pre></div>
         <p>You should see <code>[1. 1.] PyTorch is working</code>.</p>
         <div class="callout"><b>Why <code>numpy&lt;2</code>?</b> Some versions of PyTorch and TensorFlow (for example PyTorch 2.2, the last version for Intel Macs) do not work with NumPy 2. Without it you get the error <code>RuntimeError: Numpy is not available</code>.</div>
+        <div class="callout"><b>What is <code>pillow</code> for?</b> It lets the FINIFLUX window show the result plots sharply at any window size. The window also works without it.</div>
       </section>
 
-      <section id="example">
-        <h2><span class="no">4</span>Run the model on the example data</h2>
+      <section id="gui">
+        <h2><span class="no">4</span>Run the model in the FINIFLUX window <span class="once">recommended</span></h2>
+        <p>The FINIFLUX window is a graphical user interface (GUI). You choose your input file, set the options with buttons and fields, press <b>Run FINIFLUX</b>, and see the progress and the result plots in the same window. In the background it runs exactly the same model as the typed commands of <a href="#typed">step 5</a>, so the results are identical.</p>
+
+        <h3 id="gui-start">4.1 Start the window</h3>
+        <p><b>macOS:</b> open the FINIFLUX folder in Finder and <b>double-click <code>FINIFLUX_GUI.command</code></b>. A Terminal window opens briefly, and then the FINIFLUX window appears. Leave the Terminal window open while you work. If you close it, the FINIFLUX window closes too.</p>
+        <div class="callout"><b>The first time only,</b> macOS may refuse to open the file because it was downloaded from the internet ("cannot be opened because it is from an unidentified developer"). Then <b>right-click</b> <code>FINIFLUX_GUI.command</code> → <b>Open</b> → <b>Open</b>. If there is no <i>Open</i> button, go to <i>System Settings → Privacy &amp; Security</i>, scroll down and click <b>Open Anyway</b>. After this, a double-click works.</div>
+        <p><b>Windows:</b> open the FINIFLUX folder in File Explorer and <b>double-click <code>FINIFLUX_GUI.bat</code></b>. A black window opens briefly, and then the FINIFLUX window appears. Leave the black window open while you work.</p>
+        <div class="callout">If Windows shows "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b>.</div>
+        <p>The start file looks for an environment called <code>tf</code>, <code>finiflux_tf</code>, <code>pytorch</code> or <code>finiflux_torch</code> in the usual Anaconda, Miniconda and Miniforge folders, and opens the window with the first one it finds.</p>
+        <p><b>Alternative (any computer):</b> start the window with typed commands:</p>
+        <div class="cmd"><pre><code>conda activate tf
+cd PATH-TO-YOUR-FINIFLUX-FOLDER
+python FINIFLUX_GUI.py</code></pre></div>
+        <p>(Use <code>conda activate pytorch</code> if you only installed the PyTorch version.)</p>
+
+        <h3 id="gui-envs">4.2 First start: tell the window where TensorFlow and PyTorch are</h3>
+        <p>The first time the window opens, a dialog called <b>"Python environments"</b> asks which environment contains TensorFlow and which contains PyTorch. The window needs to know this because each model version lives in its own environment (step 3).</p>
+        <ol>
+          <li><b>Look at the two fields.</b> If you used the suggested names, they already show <code>tf</code> and <code>pytorch</code>. Under each field you see the Python program that the name points to.</li>
+          <li><b>Correct a field if necessary.</b> There are three ways:
+            <ul>
+              <li>type the name of the environment, for example <code>tf</code>;</li>
+              <li>click an environment in the list <b>"Environments found on this computer"</b>, then <b>Use for TensorFlow</b> or <b>Use for PyTorch</b>;</li>
+              <li>click <b>Browse…</b> and choose the folder of the environment (for example <code>/Users/YOUR-NAME/anaconda3/envs/tf</code> or <code>C:\Users\YOUR-NAME\anaconda3\envs\tf</code>).</li>
+            </ul>
+          </li>
+          <li><b>Leave a field empty</b> if you did not install that version.</li>
+          <li>Click <b>Check</b>. The window tests whether each environment can load its library, which takes about 10 seconds. A green <b>✓ tensorflow 2.15.x</b> (or <b>✓ torch …</b>) means it works. A red <b>✗ No module named …</b> means you chose the wrong environment.</li>
+          <li>Click <b>Save</b>.</li>
+        </ol>
+        <p>The window remembers your choice. <b>To change it later</b>, click <b>Change…</b> next to <i>Environment</i> in the <i>Model</i> card on the left.</p>
+        <div class="callout">Your choices are stored in the file <code>.finiflux_gui.json</code> in your home folder. If you delete this file, the window starts fresh and asks again.</div>
+
+        <h3 id="gui-parts">4.3 What you see in the window</h3>
+        <figure class="schem">
+          <svg viewBox="0 0 720 400" role="img" aria-label="Schematic of the FINIFLUX window: header with status and colour switch; on the left the Files, Model, Fit settings and Uncertainty cards and the bottom bar with Run FINIFLUX, Stop, Copy command and Open output; on the right the Log and Plots tabs.">
+            <rect class="frame" x="1" y="1" width="718" height="398" rx="10"/>
+            <rect class="bar" x="2" y="2" width="716" height="40" rx="9"/>
+            <text class="t" x="18" y="27">FINIFLUX</text>
+            <rect class="soft" x="92" y="13" width="132" height="20" rx="10"/><text class="tab" x="104" y="27">Finished in 20 s</text>
+            <rect class="card" x="560" y="12" width="146" height="22" rx="6"/><text class="s" x="574" y="27">Light · Dark · Auto</text>
+            <rect class="card" x="16" y="54" width="250" height="70" rx="8"/>
+            <text class="t" x="28" y="73">Files</text>
+            <text class="s" x="28" y="93">Input: my_river.xlsx</text><text class="tab" x="254" y="93" text-anchor="end">Browse</text>
+            <text class="s" x="28" y="111">Output: results_my_river</text><text class="tab" x="254" y="111" text-anchor="end">Browse</text>
+            <rect class="card" x="16" y="132" width="250" height="88" rx="8"/>
+            <text class="t" x="28" y="151">Model</text>
+            <text class="s" x="28" y="170">● TensorFlow   ○ PyTorch</text>
+            <text class="s" x="28" y="187">Environment: tf</text><text class="tab" x="254" y="187" text-anchor="end">Change…</text>
+            <text class="s" x="28" y="204">Invert (fit) · Hyporheic zone: As in file</text>
+            <rect class="card" x="16" y="228" width="250" height="28" rx="8"/>
+            <text class="t" x="28" y="246">▸ Fit settings</text>
+            <rect class="card" x="16" y="264" width="250" height="70" rx="8"/>
+            <text class="t" x="28" y="283">Uncertainty</text>
+            <text class="s" x="28" y="302">☑ Posterior credible intervals</text>
+            <text class="s" x="28" y="319">☑ Endmember re-fits   0.05 / 0.95</text>
+            <rect class="acc" x="16" y="350" width="104" height="30" rx="7"/><text class="w" x="28" y="369">Run FINIFLUX</text>
+            <rect class="card" x="126" y="350" width="40" height="30" rx="7"/><text class="s" x="134" y="369">Stop</text>
+            <rect class="card" x="172" y="350" width="94" height="30" rx="7"/><text class="s" x="219" y="365" text-anchor="middle">Copy command</text><text class="s" x="219" y="377" text-anchor="middle">Open output</text>
+            <line class="line" x1="282" y1="50" x2="282" y2="390"/>
+            <text class="s" x="268" y="222">⇔</text>
+            <text class="t" x="300" y="70" style="fill:var(--muted)">Log</text>
+            <text class="tab" x="340" y="70">Plots</text>
+            <line class="line" x1="298" y1="80" x2="704" y2="80"/>
+            <line x1="336" y1="80" x2="378" y2="80" style="stroke:var(--accent);stroke-width:2"/>
+            <rect class="card" x="298" y="92" width="406" height="290" rx="8"/>
+            <line class="line" x1="330" y1="350" x2="690" y2="350"/><line class="line" x1="330" y1="110" x2="330" y2="350"/>
+            <path class="plot" d="M330 330 C380 325 420 310 460 260 S540 170 590 160 S660 150 690 148"/>
+            <g class="pts"><circle cx="350" cy="326" r="3.5"/><circle cx="410" cy="318" r="3.5"/><circle cx="465" cy="250" r="3.5"/><circle cx="520" cy="196" r="3.5"/><circle cx="590" cy="166" r="3.5"/><circle cx="660" cy="146" r="3.5"/></g>
+            <text class="s" x="340" y="124">Measured vs modelled radon</text>
+          </svg>
+          <figcaption>Schematic of the layout, not a screenshot. The real window looks slightly different.</figcaption>
+        </figure>
+        <div class="scroll"><table>
+          <tr><th>Part</th><th>What it is for</th></tr>
+          <tr><td><b>Header</b> (top)</td><td>The status (<i>Ready</i>, <i>Running · 12 s</i>, <i>Finished in 20 s</i>) and the <b>Light / Dark / Auto</b> switch for the colours. <i>Auto</i> follows the light or dark mode of your computer.</td></tr>
+          <tr><td><b>Files</b> card (left)</td><td>The input workbook and the output folder.</td></tr>
+          <tr><td><b>Model</b> card</td><td>Model version (<i>TensorFlow</i> / <i>PyTorch</i>), the environment, the run type and the hyporheic zone.</td></tr>
+          <tr><td><b>Fit settings</b> card</td><td>Settings of the fitting procedure. It is folded away; click its title to open it.</td></tr>
+          <tr><td><b>Uncertainty</b> card</td><td>Credible intervals and the groundwater-endmember range.</td></tr>
+          <tr><td><b>Bottom bar</b> (left)</td><td><b>Run FINIFLUX</b>, <b>Stop</b>, <b>Copy command</b> and <b>Open output</b>.</td></tr>
+          <tr><td><b>Log</b> tab (right)</td><td>The messages of the model while it runs.</td></tr>
+          <tr><td><b>Plots</b> tab (right)</td><td>The result figures after a run.</td></tr>
+        </table></div>
+        <p>You can drag the thin line between the left panel and the right side to change their widths.</p>
+
+        <h3 id="gui-run">4.4 Run the model step by step</h3>
+        <ol>
+          <li><b>Choose the input file.</b> In the <i>Files</i> card, click <b>Browse</b> next to <i>Input</i> and pick your workbook (for a first test, the example <code>FINIFLUX.xlsx</code> in the FINIFLUX folder). A grey line below then summarises the file: the number of sampling points and reaches, the river length, the degassing model, whether the hyporheic zone is switched on in the file, and whether column U (endmember standard deviation) is filled.</li>
+          <li><b>Check the output folder.</b> It is filled in automatically as <code>results_&lt;file name&gt;</code> next to your input file. Click <b>Browse</b> next to <i>Output</i> to choose another folder. A new run overwrites the files in this folder.</li>
+          <li><b>Choose the model version</b> in the <i>Model</i> card: <b>TensorFlow</b> or <b>PyTorch</b>. The name of the environment that will be used appears below it. If it says <i>not set</i> in red, click <b>Change…</b> (see <a href="#gui-envs">4.2</a>).</li>
+          <li><b>Choose the mode:</b>
+            <ul>
+              <li><b>Invert (fit)</b> estimates the groundwater inflow (and the hyporheic parameters) from the measured radon. This is the normal choice.</li>
+              <li><b>Forward (one run)</b> runs the model once with the values in the sheet, without fitting.</li>
+            </ul>
+          </li>
+          <li><b>Choose the hyporheic zone setting:</b>
+            <ul>
+              <li><b>As in file</b> uses the setting in the workbook.</li>
+              <li><b>On</b> or <b>Off</b> overrides it. The window then saves a copy of your workbook with the changed setting as <code>&lt;file name&gt;_input_used.xlsx</code> in the output folder and runs that copy. <b>Your original file is never changed.</b></li>
+            </ul>
+          </li>
+          <li><b>Optional: change the fit settings.</b> Click <b>▸ Fit settings</b> to open the card. The defaults work for most data sets; see the table in <a href="#gui-settings">4.5</a>.</li>
+          <li><b>Choose the uncertainty options</b> in the <i>Uncertainty</i> card:
+            <ul>
+              <li><b>Posterior credible intervals</b> adds uncertainty bands to the fitted parameters.</li>
+              <li><b>Radon σ</b> is the measurement uncertainty of radon: <b>Relative</b> (a fraction of each value, for example <code>0.1</code> = 10 %) or <b>Absolute</b> (in Bq/m³), with the number in <i>σ value</i>.</li>
+              <li><b>Endmember re-fits</b> repeats the fit with a low and a high groundwater endmember (needs column U of the input file). <i>Percentiles</i> sets which ones, for example <code>0.05</code> and <code>0.95</code>, or <code>0.25</code> and <code>0.75</code>.</li>
+            </ul>
+          </li>
+          <li><b>Press Run FINIFLUX.</b> The <i>Log</i> tab shows the progress, and the status in the header shows the running time. A run takes from a few seconds to a few minutes; the endmember re-fits add two more fits. <b>Stop</b> ends a run early.</li>
+          <li><b>Look at the results.</b> When the run has finished, the window switches to the <i>Plots</i> tab:
+            <ul>
+              <li><b>Results</b> / <b>Endmember range</b> chooses the figure.</li>
+              <li><b>Whole figure</b> shows the complete figure; <b>Fit width</b> shows it larger, and you scroll with the mouse wheel or trackpad.</li>
+              <li><b>Open in viewer</b> opens the figure in full resolution in your image viewer.</li>
+              <li><b>Open output</b> (bottom bar) opens the output folder with all result files (see the table in <a href="#typed">step 5</a>).</li>
+            </ul>
+          </li>
+        </ol>
+        <p>If a run fails, the status says <i>Stopped or failed</i> and the <i>Log</i> tab shows the error in red. The messages are the same as for typed commands, so the <a href="#trouble">troubleshooting</a> tables apply.</p>
+
+        <h3 id="gui-settings">4.5 The settings and their command-line options</h3>
+        <p>Every field of the window corresponds to an option of the typed command (<a href="#typed">step 5</a>).</p>
+        <div class="scroll"><table>
+          <tr><th>In the window</th><th>Command-line option</th><th>Default in the window</th></tr>
+          <tr><td>Input / Output</td><td><code>--input</code> / <code>--out</code></td><td>output: <code>results_&lt;file name&gt;</code> next to the input</td></tr>
+          <tr><td>TensorFlow / PyTorch</td><td><code>--backend tensorflow</code> / <code>--backend pytorch</code></td><td>TensorFlow</td></tr>
+          <tr><td>Invert (fit) / Forward (one run)</td><td><code>--mode invert</code> / <code>--mode forward</code></td><td>Invert</td></tr>
+          <tr><td>Hyporheic zone On / Off</td><td>(changes cell <i>Hyporheic Zone on/off</i> in a copy of the workbook)</td><td>As in file</td></tr>
+          <tr><td>Adam iterations</td><td><code>--iter</code> (TensorFlow) / <code>--adam</code> (PyTorch)</td><td>5000</td></tr>
+          <tr><td>L-BFGS iterations</td><td><code>--lbfgs</code></td><td>100</td></tr>
+          <tr><td>Learning rate</td><td><code>--lr</code></td><td>0.05</td></tr>
+          <tr><td>Smoothness weight</td><td><code>--smooth</code></td><td>0.001</td></tr>
+          <tr><td>HZ penalty μ_hz</td><td><code>--hz-penalty</code> (only used when the hyporheic zone is on)</td><td>0.1</td></tr>
+          <tr><td>Quiet log</td><td><code>--quiet</code></td><td>off</td></tr>
+          <tr><td>Compute h from bedform heights</td><td><code>--bedform-depth</code> (column N is read as bedform height)</td><td>off</td></tr>
+          <tr><td>Posterior credible intervals</td><td><code>--uncertainty</code> / <code>--no-uncertainty</code></td><td>on</td></tr>
+          <tr><td>Hessian Gauss–Newton / Full</td><td><code>--unc-method gauss_newton</code> / <code>full</code></td><td>Gauss–Newton</td></tr>
+          <tr><td>Radon σ Relative / Absolute + σ value</td><td><code>--rn-sigma-rel</code> / <code>--rn-sigma-abs</code></td><td>Relative, 0.1</td></tr>
+          <tr><td>Endmember re-fits + Percentiles</td><td><code>--endmember</code>, <code>--em-p-low</code>, <code>--em-p-high</code></td><td>on, 0.05 and 0.95</td></tr>
+        </table></div>
+        <div class="callout"><b>Copy command</b> puts the complete command for the current settings on the clipboard. Paste it into a text file to record exactly how a result was produced, or into the Anaconda Prompt / Terminal to repeat the run without the window.</div>
+
+        <h3 id="gui-tips">4.6 Good to know</h3>
+        <ul>
+          <li>The window remembers all your settings (files, options, colours) for the next start.</li>
+          <li>The figures are only saved as files, never opened in an extra window, so a run never waits for you.</li>
+          <li>On macOS, the file chooser of the <i>Browse</i> buttons is prepared in the background when the window starts. In the first second after starting, it may open a little more slowly.</li>
+        </ul>
+      </section>
+
+      <section id="typed">
+        <h2><span class="no">5</span>Run the model with typed commands <span class="once">optional</span></h2>
         <p>You need to do this <b>every time</b> you open a new Anaconda Prompt or Terminal window.</p>
         <p><b>1. Activate the environment</b> of your version:</p>
         <div class="scroll"><table>
           <tr><th>Version</th><th>Command</th></tr>
-          <tr><td>TensorFlow</td><td><code>conda activate finiflux_tf</code></td></tr>
-          <tr><td>PyTorch</td><td><code>conda activate finiflux_torch</code></td></tr>
+          <tr><td>TensorFlow</td><td><code>conda activate tf</code></td></tr>
+          <tr><td>PyTorch</td><td><code>conda activate pytorch</code></td></tr>
         </table></div>
-        <p>The name of the environment now appears in brackets at the start of the line, for example <code>(finiflux_tf)</code>.</p>
+        <p>The name of the environment now appears in brackets at the start of the line, for example <code>(tf)</code>.</p>
         <p><b>2. Go to the model folder</b> (<code>cd</code> means "change directory"):</p>
         <div class="scroll"><table>
           <tr><th>Your computer</th><th>Command</th></tr>
@@ -220,7 +409,7 @@
           <tr><td>PyTorch</td><td><code>python run_FINIFLUX.py --backend pytorch</code></td></tr>
         </table></div>
         <p>The model reads the example file <code>FINIFLUX.xlsx</code>, fits the groundwater inflow and prints its progress. A run takes from a few seconds to a few minutes. It is finished when the last line says <b><code>done.</code></b></p>
-        <p><b>4. Look at the results.</b> They are in the new folder <b><code>results</code></b> inside the model folder:</p>
+        <p><b>4. Look at the results.</b> They are in the new folder <b><code>results</code></b> inside the model folder (in the FINIFLUX window: the output folder you chose):</p>
         <div class="scroll"><table>
           <tr><th>File</th><th>Contents</th></tr>
           <tr><td><code>finiflux_plots.png</code></td><td>Figure: measured vs modelled radon, fitted parameters, cumulative groundwater inflow</td></tr>
@@ -230,20 +419,25 @@
           <tr><td><code>uncertainty.csv</code></td><td>Uncertainty (credible intervals) of the fitted parameters</td></tr>
           <tr><td><code>depth_hz.dat</code>, <code>rtimes_hz.dat</code></td><td>Hyporheic depth and residence time (only meaningful if the hyporheic zone is switched on)</td></tr>
         </table></div>
-        <div class="callout">The <code>results</code> folder is <b>overwritten</b> by the next run. Copy it, or use <code>--out</code> (see step 5), if you want to keep it.</div>
+        <div class="callout">The <code>results</code> folder is <b>overwritten</b> by the next run. Copy it, or use <code>--out</code> (see <a href="#own">step 6</a>), if you want to keep it.</div>
       </section>
 
       <section id="own">
-        <h2><span class="no">5</span>Run the model on your own data</h2>
+        <h2><span class="no">6</span>Prepare your own data</h2>
         <ol>
-          <li>Make a copy of <code>FINIFLUX.xlsx</code>, give it a new name (for example <code>my_river.xlsx</code>) and put it in the model folder. You can also make the file with the <a href="finiflux_input_builder.html">input builder</a>.</li>
+          <li>Make a copy of <code>FINIFLUX.xlsx</code>, give it a new name (for example <code>my_river.xlsx</code>) and put it in the model folder (or in any folder you like, if you use the FINIFLUX window). You can also make the file with the <a href="finiflux_input_builder.html">input builder</a>.</li>
           <li>Fill in your data. Keep the layout of the sheet: do not move or rename columns. The labels in the sheet say what goes where and in which unit. The <a href="finiflux_manual.html">user manual</a> explains every field.</li>
-          <li>Run the model with your file. Use the <code>--out</code> option to choose a separate results folder:</li>
+          <li>Run the model with your file:
+            <ul>
+              <li><b>In the FINIFLUX window:</b> choose the file with <b>Browse</b> next to <i>Input</i> (<a href="#gui-run">step 4.4</a>).</li>
+              <li><b>With a typed command:</b> use <code>--input</code>, and <code>--out</code> to choose a separate results folder:</li>
+            </ul>
+          </li>
         </ol>
         <div class="cmd"><pre><code>python run_FINIFLUX.py --backend tensorflow --input my_river.xlsx --out results_my_river</code></pre></div>
         <p>(Write <code>--backend pytorch</code> instead if you use the PyTorch version.)</p>
-        <div class="callout"><b>Check the file name carefully.</b> It must match exactly, including upper and lower case and the <code>.xlsx</code> ending. A typo gives the message <code>Input file not found</code>.</div>
-        <h3>Useful options</h3>
+        <div class="callout"><b>Check the file name carefully</b> when you type it. It must match exactly, including upper and lower case and the <code>.xlsx</code> ending. A typo gives the message <code>Input file not found</code>.</div>
+        <h3>Useful options for typed commands</h3>
         <p>Add any of these to the end of the command:</p>
         <div class="scroll"><table>
           <tr><th>Option</th><th>What it does</th></tr>
@@ -256,18 +450,19 @@
           <tr><td><code>--rn-sigma-rel 0.1</code></td><td>Radon measurement uncertainty as a fraction of each value (here 10%)</td></tr>
           <tr><td><code>--help</code></td><td>Show all options</td></tr>
         </table></div>
+        <p>The table in <a href="#gui-settings">step 4.5</a> lists more options.</p>
       </section>
 
       <section id="spyder">
-        <h2><span class="no">6</span>Run the model from Spyder <span class="once">optional</span></h2>
+        <h2><span class="no">7</span>Run the model from Spyder <span class="once">optional</span></h2>
         <p>Spyder is a program with an editor and a console, included in Anaconda. Spyder has to be installed <b>inside</b> the model environment, otherwise it cannot find TensorFlow or PyTorch.</p>
         <h3>Install Spyder in the environment (only once)</h3>
-        <div class="cmd"><pre><code>conda activate finiflux_tf</code></pre></div>
+        <div class="cmd"><pre><code>conda activate tf</code></pre></div>
         <div class="cmd"><pre><code>conda install spyder -y</code></pre></div>
-        <p>(Use <code>finiflux_torch</code> instead of <code>finiflux_tf</code> for the PyTorch version.)</p>
+        <p>(Use <code>pytorch</code> instead of <code>tf</code> for the PyTorch version.)</p>
         <h3>Start Spyder (every time)</h3>
         <p>Open the Anaconda Prompt / Terminal and type</p>
-        <div class="cmd"><pre><code>conda activate finiflux_tf</code></pre></div>
+        <div class="cmd"><pre><code>conda activate tf</code></pre></div>
         <div class="cmd"><pre><code>spyder</code></pre></div>
         <div class="callout">Do not start Spyder from the Start menu, the Dock or Anaconda Navigator's <i>Home</i> page without choosing the environment first: that opens Spyder in the wrong environment.</div>
         <h3>Run the model in the Spyder console</h3>
@@ -275,16 +470,17 @@
         <div class="cmd"><pre><code>%cd /Users/YOUR-NAME/Desktop/FINIFLUX</code></pre></div>
         <div class="cmd"><pre><code>%run run_FINIFLUX.py --backend tensorflow --input my_river.xlsx</code></pre></div>
         <p>(On Windows, write the path as <code>%cd C:\Users\YOUR-NAME\Desktop\FINIFLUX</code>.)</p>
-        <p>To check that Spyder uses the right environment, type <code>import sys; sys.executable</code> in the console. The answer must contain <code>finiflux_tf</code> (or <code>finiflux_torch</code>).</p>
+        <p>To check that Spyder uses the right environment, type <code>import sys; sys.executable</code> in the console. The answer must contain <code>envs/tf</code> (Windows: <code>envs\tf</code>), or <code>envs/pytorch</code> for the PyTorch version.</p>
       </section>
 
       <section id="trouble">
         <h2>Troubleshooting</h2>
+        <h3>Installation and model runs</h3>
         <div class="scroll"><table>
           <tr><th>Message or problem</th><th>Cause</th><th>Solution</th></tr>
           <tr><td><code>conda: command not found</code> / <code>'conda' is not recognized</code></td><td>Anaconda not installed, or the window was opened before installing it</td><td>Close and reopen the window; on Windows use the <i>Anaconda Prompt</i>; restart the computer</td></tr>
-          <tr><td><code>ModuleNotFoundError: No module named 'tensorflow'</code> (or <code>'torch'</code>, <code>'openpyxl'</code>)</td><td>The environment is not active, or the package was not installed</td><td>Run <code>conda activate finiflux_tf</code> (or <code>finiflux_torch</code>); repeat the <code>pip install</code> line of step 3</td></tr>
-          <tr><td><code>python: can't open file 'run_FINIFLUX.py'</code></td><td>You are not in the model folder</td><td>Repeat the <code>cd</code> command of step 4</td></tr>
+          <tr><td><code>ModuleNotFoundError: No module named 'tensorflow'</code> (or <code>'torch'</code>, <code>'openpyxl'</code>)</td><td>The environment is not active, or the package was not installed</td><td>Run <code>conda activate tf</code> (or <code>conda activate pytorch</code>); repeat the <code>pip install</code> line of step 3</td></tr>
+          <tr><td><code>python: can't open file 'run_FINIFLUX.py'</code></td><td>You are not in the model folder</td><td>Repeat the <code>cd</code> command of step 5</td></tr>
           <tr><td><code>Input file not found</code></td><td>Typo in the file name, or the file is in another folder</td><td>Check the spelling; put the file in the model folder</td></tr>
           <tr><td><code>RuntimeError: Numpy is not available</code> or <code>_ARRAY_API not found</code></td><td>NumPy 2 with an older PyTorch/TensorFlow</td><td>Activate the environment and run <code>pip install "numpy&lt;2"</code></td></tr>
           <tr><td><code>OMP: Error #15 … libiomp5.dylib</code></td><td>TensorFlow and PyTorch installed in the same environment</td><td>Use two separate environments, as in step 3</td></tr>
@@ -292,17 +488,32 @@
           <tr><td>No <code>finiflux_plots_endmember.png</code></td><td>Column U (endmember standard deviation) of the input file is empty</td><td>Fill column U for every reach, or ignore it</td></tr>
           <tr><td>Strange results with your own data</td><td>Wrong units or columns shifted in the sheet</td><td>Compare your sheet with the example <code>FINIFLUX.xlsx</code></td></tr>
         </table></div>
-        <p>If none of this helps, contact the authors (below) and include the full text shown in the window.</p>
+        <h3>The FINIFLUX window</h3>
+        <div class="scroll"><table>
+          <tr><th>Message or problem</th><th>Cause</th><th>Solution</th></tr>
+          <tr><td>macOS: "cannot be opened because it is from an unidentified developer"</td><td>macOS blocks files downloaded from the internet</td><td>Right-click <code>FINIFLUX_GUI.command</code> → <b>Open</b>, or <i>System Settings → Privacy &amp; Security</i> → <b>Open Anyway</b> (<a href="#gui-start">step 4.1</a>)</td></tr>
+          <tr><td>macOS: double-clicking <code>FINIFLUX_GUI.command</code> opens a text editor or says "permission denied"</td><td>The file lost its "may be started" flag when it was unzipped</td><td>In Terminal: <code>cd</code> to the FINIFLUX folder (step 5), then type <code>chmod +x FINIFLUX_GUI.command</code></td></tr>
+          <tr><td>The start window says "The GUI could not start"</td><td>No suitable environment was found, or the packages of step 3 are missing</td><td>Start the window with typed commands (<a href="#gui-start">step 4.1</a>, <i>Alternative</i>), or open <code>FINIFLUX_GUI.command</code> / <code>FINIFLUX_GUI.bat</code> in a text editor and enter the full path of your environment's Python in the line <code>PY=</code> (macOS) or <code>set "PY="</code> (Windows)</td></tr>
+          <tr><td><i>Environment: not set for TensorFlow</i> (red)</td><td>No environment chosen for this model version</td><td>Click <b>Change…</b> and choose the environment (<a href="#gui-envs">step 4.2</a>)</td></tr>
+          <tr><td><b>Check</b> shows <b>✗ No module named 'tensorflow'</b> (or <code>'torch'</code>)</td><td>The chosen environment does not contain this library</td><td>Choose the environment you created in step 3, or install the library there</td></tr>
+          <tr><td>The run ends with <i>Stopped or failed</i></td><td>An error in the model run</td><td>Read the red lines in the <i>Log</i> tab and look them up in the table above</td></tr>
+          <tr><td><i>Endmember re-fits</i> has no effect</td><td>Column U of the input file is empty (the summary line under the file says so)</td><td>Fill column U for every reach</td></tr>
+          <tr><td>The <i>Plots</i> tab is empty</td><td>No figures in the output folder yet</td><td>Run the model, or click <b>Refresh</b> after choosing an output folder that contains results</td></tr>
+          <tr><td>The window is too large or the left panel is cut off</td><td>Small screen</td><td>Drag the line between the left panel and the right side; the left panel scrolls with the mouse wheel</td></tr>
+        </table></div>
+        <p>If none of this helps, contact the authors (below) and include the full text shown in the window (for the FINIFLUX window: the text of the <i>Log</i> tab).</p>
       </section>
 
       <section id="summary">
-        <h2>Summary: the commands you need every time</h2>
-        <h3>TensorFlow version</h3>
-        <div class="cmd"><pre><code>conda activate finiflux_tf
+        <h2>Summary: what you need every time</h2>
+        <h3>FINIFLUX window</h3>
+        <p>Double-click <code>FINIFLUX_GUI.command</code> (macOS) or <code>FINIFLUX_GUI.bat</code> (Windows), choose your input file and press <b>Run FINIFLUX</b>.</p>
+        <h3>Typed commands, TensorFlow version</h3>
+        <div class="cmd"><pre><code>conda activate tf
 cd PATH-TO-YOUR-FINIFLUX-FOLDER
 python run_FINIFLUX.py --backend tensorflow --input my_river.xlsx --out results_my_river</code></pre></div>
-        <h3>PyTorch version</h3>
-        <div class="cmd"><pre><code>conda activate finiflux_torch
+        <h3>Typed commands, PyTorch version</h3>
+        <div class="cmd"><pre><code>conda activate pytorch
 cd PATH-TO-YOUR-FINIFLUX-FOLDER
 python run_FINIFLUX.py --backend pytorch --input my_river.xlsx --out results_my_river</code></pre></div>
       </section>
